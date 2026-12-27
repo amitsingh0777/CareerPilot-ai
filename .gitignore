@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private application data
+.local/
+uploads/
+
+# Build files
+dist/
+build/
+
+# Testing
+test-results/
+playwright-report/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+tmp/
+temp/
+
+# ZIP archives
+*.zip
+
+# Personal resumes and project PDFs
+*.pdf
+
+# Generated reports
+output/
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Personal database setup script
+setup-atlas.ps1
