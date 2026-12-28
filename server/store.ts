@@ -15,8 +15,10 @@ const root = env.DATA_DIR || ".local";
 mkdirSync(root, { recursive: true });
 if (
   env.NODE_ENV === "production" &&
-  (!env.JWT_SECRET || !env.MONGODB_URI || !env.STORAGE_BUCKET || !env.REDIS_URL)
-)
+  (!env.JWT_SECRET || 
+    !env.MONGODB_URI || 
+    !env.STORAGE_BUCKET)
+  )
   throw Error("Missing production configuration");
 if (!env.JWT_SECRET && !existsSync(root + "/key"))
   writeFileSync(root + "/key", randomBytes(48).toString("hex"), {
