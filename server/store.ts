@@ -74,7 +74,19 @@ export async function list(prefix: string): Promise<any[]> {
   );
 }
 const s3 = env.STORAGE_BUCKET
-  ? new S3Client({ region: env.AWS_REGION, endpoint: env.STORAGE_ENDPOINT })
+  ? new S3Client({
+      region: env.AWS_REGION,
+      endpoint: env.STORAGE_ENDPOINT,
+      forcePathStyle: true,
+
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
+
+      credentials: {
+        accessKeyId: env.AWS_ACCESS_KEY_ID!,
+        secretAccessKey: env.AWS_SECRET_ACCESS_KEY!,
+      },
+    })
   : null;
 const params = (id: string) => ({
   Bucket: env.STORAGE_BUCKET,
@@ -82,7 +94,13 @@ const params = (id: string) => ({
 });
 export const saveFile = async (id: string, b: Buffer) =>
   s3
-    ? s3.send(new PutObjectCommand({ ...params(id), Body: b }))
+    ? s3.send(
+        new PutObjectCommand({
+          ...params(id),
+          Body: b,
+          ContentType: "application/pdf",
+        }),
+      )
     : writeFile(root + "/" + id + ".pdf", b);
 export const readPdf = async (id: string) =>
   s3
